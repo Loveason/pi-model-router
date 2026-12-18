@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "profiles": {
+    "glm": {
+      "roles": {
+        "plan": [
+          {
+            "model": "zai-coding-cn/glm-5.4",
+            "thinkingLevel": "high"
+          }
+        ],
+        "implement": [
+          {
+            "model": "zai-coding-cn/glm-5.3-flash",
+            "thinkingLevel": "low"
+          }
+        ],
+        "review": [
+          {
+            "model": "zai-coding-cn/glm-5.4",
+            "thinkingLevel": "high"
+          }
+        ]
+      },
+      "defaultRole": "plan",
+      "directRole": "implement",
+      "skills": {
+        "grill-me": "plan",
+        "grill-with-docs": "plan",
+        "to-prd": "plan",
+        "to-issues": "plan",
+        "triage": "plan",
+        "diagnose": "plan",
+        "improve-codebase-architecture": "plan",
+        "implement": "implement",
+        "tdd": "implement",
+        "review": "review",
+        "code-review": "review"
+      },
+      "rules": [
+        {
+          "pattern": "^(?:请\\s*)?(?:审查|复核|代码审查|review\\b|audit\\b)",
+          "role": "review"
+        },
+        {
+          "pattern": "^(?:请\\s*)?(?:实现|修复|编写测试|运行测试|执行测试|更新文档|完成\\s*[0-9]+\\s*(?:号票|票)|implement\\b|fix\\b|run tests\\b)",
+          "role": "implement"
+        },
+        {
+          "pattern": "^(?:请\\s*)?(?:分析|设计|规划|制定方案|拆票|排查|plan\\b|design\\b|diagnose\\b)",
+          "role": "plan"
+        }
+      ],
+      "maxHandoffs": 4,
+      "reviewAfterImplement": true
+    },
+    "mixed": {
+      "roles": {
+        "plan": [
+          {
+            "model": "openai-codex/gpt-6.3-astra",
+            "thinkingLevel": "high"
+          }
+        ],
+        "implement": [
+          {
+            "model": "zai-coding-cn/glm-5.3-flash",
+            "thinkingLevel": "low"
+          }
+        ],
+        "review": [
+          {
+            "model": "openai-codex/gpt-6.3-astra",
+            "thinkingLevel": "high"
+          }
+        ]
+      },
+      "defaultRole": "plan",
+      "directRole": "implement",
+      "skills": {
+        "grill-me": "plan",
+        "grill-with-docs": "plan",
+        "to-prd": "plan",
+        "to-issues": "plan",
+        "triage": "plan",
+        "diagnose": "plan",
+        "improve-codebase-architecture": "plan",
+        "implement": "implement",
+        "tdd": "implement",
+        "review": "review",
+        "code-review": "review"
+      },
+      "rules": [
+        {
+          "pattern": "^(?:请\\s*)?(?:审查|复核|代码审查|review\\b|audit\\b)",
+          "role": "review"
+        },
+        {
+          "pattern": "^(?:请\\s*)?(?:实现|修复|编写测试|运行测试|执行测试|更新文档|完成\\s*[0-9]+\\s*(?:号票|票)|implement\\b|fix\\b|run tests\\b)",
+          "role": "implement"
+        },
+        {
+          "pattern": "^(?:请\\s*)?(?:分析|设计|规划|制定方案|拆票|排查|plan\\b|design\\b|diagnose\\b)",
+          "role": "plan"
+        }
+      ],
+      "maxHandoffs": 4,
+      "reviewAfterImplement": true
+    }
+  }
+}
